@@ -1,0 +1,47 @@
+services:
+  remote-app:
+    build:
+      context: ./remote
+      dockerfile: Dockerfile
+    container_name: micro-frontend-remote
+    ports:
+      - "5174:80"
+    environment:
+      - NODE_ENV=production
+    networks:
+      - micro-frontend-network
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost/assets/remoteEntry.js"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  host-app:
+    build:
+      context: ./host
+      dockerfile: Dockerfile
+      args:
+        - VITE_REMOTE_HOST=localhost
+        - VITE_REMOTE_PORT=5174
+    container_name: micro-frontend-host
+    ports:
+      - "5173:80"
+    environment:
+      - NODE_ENV=production
+    depends_on:
+      remote-app:
+        condition: service_healthy
+    networks:
+      - micro-frontend-network
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+networks:
+  micro-frontend-network:
+    driver: bridge
+
