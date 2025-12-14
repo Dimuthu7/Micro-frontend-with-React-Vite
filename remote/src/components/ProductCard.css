@@ -1,0 +1,96 @@
+.product-card {
+  @apply w-full;
+}
+
+.product-card-badge {
+  @apply mb-4 text-center;
+}
+
+.badge-text {
+  @apply inline-block px-3 py-1 text-sm font-semibold text-primary-700 bg-primary-100 rounded-full;
+}
+
+.product-card-content {
+  @apply bg-white rounded-lg overflow-hidden shadow-lg;
+}
+
+.product-image-container {
+  @apply relative w-full h-64 bg-gray-200;
+}
+
+.product-image {
+  @apply w-full h-full object-cover;
+}
+
+.stock-badge {
+  @apply absolute top-4 right-4 bg-red-500 text-white px-3 py-1 rounded-lg text-sm font-semibold;
+}
+
+.product-info {
+  @apply p-6;
+}
+
+.product-header {
+  @apply flex justify-between items-start mb-4;
+}
+
+.product-name {
+  @apply text-3xl font-bold text-gray-900 mb-2;
+}
+
+.product-category {
+  @apply px-3 py-1 text-sm text-gray-600 bg-gray-100 rounded-full;
+}
+
+.product-description {
+  @apply text-gray-600 mb-6 leading-relaxed;
+}
+
+.product-footer {
+  @apply flex justify-between items-center mb-6 pb-6 border-b border-gray-200;
+}
+
+.price-section {
+  @apply flex flex-col;
+}
+
+.price-label {
+  @apply text-sm text-gray-500 mb-1;
+}
+
+.price-value {
+  @apply text-4xl font-bold text-primary-600;
+}
+
+.add-to-cart-button {
+  @apply flex items-center space-x-2 px-6 py-3 rounded-lg font-semibold transition-all duration-200;
+}
+
+.add-to-cart-button.enabled {
+  @apply bg-primary-600 text-white hover:bg-primary-700 hover:shadow-lg transform hover:scale-105;
+}
+
+.add-to-cart-button.disabled {
+  @apply bg-gray-300 text-gray-500 cursor-not-allowed;
+}
+
+.cart-icon {
+  @apply w-5 h-5;
+}
+
+.product-features {
+  @apply grid grid-cols-3 gap-4 pt-6 border-t border-gray-200;
+}
+
+.feature-item {
+  @apply flex flex-col items-center text-center;
+}
+
+.feature-icon {
+  @apply w-6 h-6 text-primary-600 mb-2;
+}
+
+.feature-item span {
+  @apply text-sm text-gray-600;
+}
+
